@@ -14,39 +14,52 @@ class MyPage extends StatelessWidget {
         appBar: AppBar(
           title: Text("Chat Item"),
         ),
-        body: Container(
-          padding: EdgeInsets.all(8),
-          color: Colors.blueGrey,
-          child: Row(children: [
-            CircleAvatar(backgroundImage: AssetImage('images/avatar.jpg')),
-            Expanded(
-                child: Padding(
-                    padding: EdgeInsets.all(8),
-                    child: Column(
-                      mainAxisAlignment: MainAxisAlignment.center,
-                      crossAxisAlignment: CrossAxisAlignment.start,
-                      children: [
-                        Text(
-                          'Willyam Yudi Salomo Silitonga',
-                          style: TextStyle(
-                              color: Colors.white, fontWeight: FontWeight.bold),
-                        ),
-                        Row(
+        body: Column(
+          children: [
+            Container(
+              decoration: BoxDecoration(
+                color: Colors.lightBlue,
+                border: Border.all(color: Colors.red, width: 2),
+                borderRadius: BorderRadius.circular(20),
+              ),
+              padding: EdgeInsets.all(8),
+              margin: EdgeInsets.all(8),
+              child: Row(children: [
+                CircleAvatar(
+                    backgroundImage: const AssetImage('images/avatar.jpg')),
+                Expanded(
+                    child: Padding(
+                        padding: EdgeInsets.all(8),
+                        child: Column(
+                          mainAxisAlignment: MainAxisAlignment.center,
+                          crossAxisAlignment: CrossAxisAlignment.start,
                           children: [
-                            Icon(Icons.check, size: 18, color: Colors.blue),
                             Text(
-                              'NIM 223303030617',
-                              style: TextStyle(color: Colors.grey),
+                              'Willyam Yudi Salomo Silitonga',
+                              style: TextStyle(
+                                  color: Colors.black,
+                                  fontWeight: FontWeight.bold),
+                            ),
+                            Padding(padding: EdgeInsets.all(2)),
+                            Row(
+                              children: [
+                                Icon(Icons.check,
+                                    size: 18, color: Colors.black),
+                                Text(
+                                  'Okee',
+                                  style: TextStyle(color: Colors.black),
+                                )
+                              ],
                             )
                           ],
-                        )
-                      ],
-                    ))),
-            Text(
-              'yesterday',
-              style: TextStyle(color: Colors.grey),
-            )
-          ]),
+                        ))),
+                Text(
+                  'yesterday',
+                  style: TextStyle(color: Colors.black),
+                )
+              ]),
+            ),
+          ],
         ),
       ),
     );
