@@ -1,67 +1,68 @@
 import 'package:flutter/material.dart';
+import 'chat_item.dart';
 
 void main() {
-  runApp(const MyPage());
+  runApp(MyPage());
 }
 
 class MyPage extends StatelessWidget {
-  const MyPage({super.key});
+  MyPage({super.key});
+
+  // Data list berisi Map dengan nama, bulan, dan gambar
+  final List<Map<String, String>> data = [
+    {
+      "nama": "Willyam Yudi Salomo Silitonga",
+      "bulan": "Januari",
+      "image": "assets/images/willyam.jpg"
+    },
+    {
+      "nama": "Benni Alexsandro Damanik",
+      "bulan": "Februari",
+      "image": "assets/images/benni.png"
+    },
+    {
+      "nama": "Lestari Simbolon",
+      "bulan": "Maret",
+      "image": "assets/images/lestari.png"
+    },
+    {
+      "nama": "Mangihut Dapotua Omposunggu",
+      "bulan": "April",
+      "image": "assets/images/mangihut.png"
+    },
+    {
+      "nama": "Jonathan Hutabarat",
+      "bulan": "Mei",
+      "image": "assets/images/no_profil.jpg"
+    },
+  ];
 
   @override
   Widget build(BuildContext context) {
     return MaterialApp(
       home: Scaffold(
-        appBar: AppBar(
-          title: Text("Chat Item"),
-        ),
-        body: Column(
-          children: [
-            Container(
-              decoration: BoxDecoration(
-                color: Colors.lightBlue,
-                border: Border.all(color: Colors.red, width: 2),
-                borderRadius: BorderRadius.circular(20),
-              ),
-              padding: EdgeInsets.all(8),
-              margin: EdgeInsets.all(8),
-              child: Row(children: [
-                CircleAvatar(
-                    backgroundImage: const AssetImage('images/avatar.jpg')),
-                Expanded(
-                    child: Padding(
-                        padding: EdgeInsets.all(8),
-                        child: Column(
-                          mainAxisAlignment: MainAxisAlignment.center,
-                          crossAxisAlignment: CrossAxisAlignment.start,
-                          children: [
-                            Text(
-                              'Willyam Yudi Salomo Silitonga',
-                              style: TextStyle(
-                                  color: Colors.black,
-                                  fontWeight: FontWeight.bold),
-                            ),
-                            Padding(padding: EdgeInsets.all(2)),
-                            Row(
-                              children: [
-                                Icon(Icons.check,
-                                    size: 18, color: Colors.black),
-                                Text(
-                                  'Okee',
-                                  style: TextStyle(color: Colors.black),
-                                )
-                              ],
-                            )
-                          ],
-                        ))),
-                Text(
-                  'yesterday',
-                  style: TextStyle(color: Colors.black),
-                )
-              ]),
-            ),
-          ],
-        ),
-      ),
+          appBar: AppBar(
+            title: const Text("Aplikasi Chat"),
+            backgroundColor: Colors.lightBlue,
+          ),
+          body: ListView.separated(
+              separatorBuilder: (context, index) {
+                return Container(
+                  // decoration:
+                  //     BoxDecoration(border: Border.all(color: Colors.white)),
+                  // child: Text(''), // ini adalah pembatas
+                );
+              },
+              itemCount: data.length,
+              itemBuilder: (context, index) {
+                // Ambil data nama, bulan, dan gambar dari list
+                var item = data[index];
+                return ChatItem(
+                  nama: item['nama']!,
+                  bulan: item['bulan']!,
+                  profileImage: item['image']!,
+                );
+              })),
     );
   }
 }
